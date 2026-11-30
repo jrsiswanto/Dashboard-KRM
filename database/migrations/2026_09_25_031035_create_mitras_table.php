@@ -10,10 +10,10 @@ return new class extends Migration
     {
         Schema::create('mitras', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_perusahaan', 150);
-            $table->string('program_krm', 150);
-            $table->string('dukungan', 150);
-            $table->string('periode', 100);
+            $table->string('nama_perusahaan/instansi', 150);
+            $table->string('jenis_kontribusi', 150);
+            $table->string('jumlah', 150);
+            $table->string('tahun', 100);
             $table->string('status', 50)->default('AKTIF'); // AKTIF / SELESAI
             $table->timestamps();
         });

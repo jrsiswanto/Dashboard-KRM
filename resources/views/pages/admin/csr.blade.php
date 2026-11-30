@@ -63,16 +63,6 @@
             </div>
         </div>
 
-        {{-- Card 3: Program Didukung --}}
-        <div class="group relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest p-6 shadow-sm transition-all hover:shadow-md flex flex-col justify-between h-[130px]">
-            <div class="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-secondary/5 transition-transform group-hover:scale-150"></div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant z-10">Program Didukung</p>
-            <div class="flex items-end justify-between z-10">
-                <p class="text-4xl font-bold tracking-tight text-secondary">{{ $programDidukung }}</p>
-                <span class="material-symbols-outlined text-secondary/30 text-[36px]">forest</span>
-            </div>
-        </div>
-
     </div>
 
 
@@ -298,78 +288,110 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-[900px]">
-                <thead class="bg-surface-container-low/50 text-xs font-semibold uppercase tracking-wider text-on-surface-variant border-b border-outline-variant">
-                    <tr>
-                        <th class="px-6 py-3.5">Mitra Perusahaan</th>
-                        <th class="px-6 py-3.5">Program KRM</th>
-                        <th class="px-6 py-3.5">Dukungan</th>
-                        <th class="px-6 py-3.5">Periode</th>
-                        <th class="px-6 py-3.5">Status</th>
-                        <th class="px-6 py-3.5 text-right">Aksi</th>
-                    </tr>
-                </thead>
+    <table class="w-full min-w-[1000px] border-collapse text-left">
+        <thead class="border-b border-outline-variant bg-surface-container-low/50 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+            <tr>
+                <th class="px-6 py-3.5">Perusahaan / Instansi</th>
+                <th class="px-6 py-3.5">Jenis Kontribusi</th>
+                <th class="px-6 py-3.5">Jumlah</th>
+                <th class="px-6 py-3.5">Tahun</th>
+                <th class="px-6 py-3.5">Status</th>
+                <th class="px-6 py-3.5 text-right">Aksi</th>
+            </tr>
+        </thead>
 
-                <tbody class="divide-y divide-outline-variant/50 text-sm text-on-surface">
-                    @if (count($mitras) > 0)
-                        @foreach ($mitras as $mitra)
-                            <tr class="group transition-colors hover:bg-surface-container-low">
-                                <td class="px-6 py-4 font-medium text-on-surface group-hover:text-primary">
-                                    {{ $mitra->nama_perusahaan }}
-                                </td>
-                                <td class="px-6 py-4 text-on-surface-variant">
-                                    {{ $mitra->program_krm }}
-                                </td>
-                                <td class="px-6 py-4 text-on-surface-variant">
-                                    {{ $mitra->dukungan }}
-                                </td>
-                                <td class="px-6 py-4 text-xs text-on-surface-variant">
-                                    {{ $mitra->periode }}
-                                </td>
-                                <td class="px-6 py-4">
-                                    @if (strtoupper($mitra->status) === 'AKTIF')
-                                        <span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold uppercase text-primary">
-                                            Aktif
-                                        </span>
-                                    @else
-                                        <span class="inline-flex items-center rounded-full bg-surface-variant px-2.5 py-0.5 text-xs font-semibold uppercase text-on-surface-variant">
-                                            Selesai
-                                        </span>
-                                    @endif
-                                </td>
-                                <td class="px-6 py-4 text-right">
-                                    <div class="flex items-center justify-end gap-1">
-                                        {{-- TOMBOL EDIT --}}
-                                        <button type="button" 
-                                            onclick="openEditModal({{ $mitra->id }}, '{{ addslashes($mitra->nama_perusahaan) }}', '{{ addslashes($mitra->program_krm) }}', '{{ addslashes($mitra->dukungan) }}', '{{ addslashes($mitra->periode) }}', '{{$mitra->status }}')"
-                                            class="rounded-lg p-1.5 text-secondary hover:bg-secondary/10 transition-colors" title="Edit">
-                                            <span class="material-symbols-outlined text-[18px]">edit</span>
-                                        </button>
+        <tbody class="divide-y divide-outline-variant/50 text-sm text-on-surface">
+            @forelse($mitras as $mitra)
+                <tr class="group transition-colors hover:bg-surface-container-low">
 
-                                        {{-- TOMBOL HAPUS --}}
-                                        <button type="button" 
-                                            onclick="openDeleteModal({{ $mitra->id }})"
-                                            class="rounded-lg p-1.5 text-error hover:bg-error-container/20 transition-colors" title="Hapus">
-                                            <span class="material-symbols-outlined text-[18px]">delete</span>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
-                    @else
-                        <tr>
-                            <td colspan="6" class="px-6 py-8 text-center text-sm text-on-surface-variant">
-                                Belum ada data kemitraan CSR.
-                            </td>
-                        </tr>
-                    @endif
-                </tbody>
-            </table>
-        </div>
+                    {{-- PERUSAHAAN / INSTANSI --}}
+                    <td class="px-6 py-4">
+                        <p class="font-medium text-on-surface">
+                            {{ $mitra->{'nama_perusahaan/instansi'} }}
+                        </p>
+                    </td>
+
+                    {{-- JENIS KONTRIBUSI --}}
+                    <td class="px-6 py-4 text-on-surface-variant">
+                        {{ $mitra->jenis_kontribusi }}
+                    </td>
+
+                    {{-- JUMLAH --}}
+                    <td class="px-6 py-4 text-on-surface-variant">
+                        {{ $mitra->jumlah }}
+                    </td>
+
+                    {{-- TAHUN --}}
+                    <td class="px-6 py-4 text-on-surface-variant">
+                        {{ $mitra->tahun }}
+                    </td>
+
+                    {{-- STATUS --}}
+                    <td class="px-6 py-4">
+                        @if($mitra->status === 'AKTIF')
+                            <span class="inline-flex items-center rounded-full bg-tertiary/10 px-2.5 py-0.5 text-xs font-semibold uppercase text-tertiary">
+                                Aktif
+                            </span>
+                        @else
+                            <span class="inline-flex items-center rounded-full bg-surface-variant px-2.5 py-0.5 text-xs font-semibold uppercase text-on-surface-variant">
+                                Selesai
+                            </span>
+                        @endif
+                    </td>
+
+                    {{-- AKSI --}}
+                    <td class="px-6 py-4">
+                        <div class="flex items-center justify-end gap-1">
+                            {{-- BACA / DETAIL --}}
+                            <button
+                                type="button"
+                                onclick="openMitraModal(
+                                    {{ $mitra->id }},
+                                    @js($mitra->{'nama_perusahaan/instansi'}),
+                                    @js($mitra->jenis_kontribusi),
+                                    @js($mitra->jumlah),
+                                    @js($mitra->tahun),
+                                    '{{ $mitra->status }}'
+                                )"
+                                class="rounded-lg p-1.5 text-secondary transition-colors hover:bg-secondary/10"
+                                title="Lihat Detail"
+                            >
+                                <span class="material-symbols-outlined text-[18px]">
+                                    visibility
+                                </span>
+                            </button>
+
+                            {{-- HAPUS --}}
+                            <button
+                                type="button"
+                                onclick="openDeleteMitraModal({{ $mitra->id }})"
+                                class="rounded-lg p-1.5 text-error transition-colors hover:bg-error-container/20"
+                                title="Hapus"
+                            >
+                                <span class="material-symbols-outlined text-[18px]">
+                                    delete
+                                </span>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td
+                        colspan="6"
+                        class="px-6 py-8 text-center text-sm text-on-surface-variant"
+                    >
+                        Belum ada data Mitra CSR.
+                    </td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
+</div>
 
         {{-- PAGINATION DINAMIS --}}
         @if($mitras->hasPages())
-            <div class="border-t border-outline-variant bg-surface-container-low px-6 py-3.5">
+            <div class="border-t border-outline-variant bg-transparent px-6 py-4">
                 {{ $mitras->links() }}
             </div>
         @endif

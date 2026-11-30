@@ -4,105 +4,49 @@
 
 @section('content')
 {{-- HEADER DASHBOARD --}}
-<div class="flex flex-col gap-unit-md">
-    <h1 class="text-3xl font-semibold text-on-surface">
-        Dashboard KRM
-    </h1>
-
-    <p class="text-base text-on-surface-variant">
-        Ikhtisar program dan aktivitas Kebun Raya Mangrove Surabaya.
-    </p>
-</div>
+<x-admin.page-header
+    title="Dashboard KRM"
+    description="Ikhtisar program dan aktivitas Kebun Raya Mangrove Surabaya."
+/>
 
 
 {{-- STATISTIK --}}
 <div class="mt-6 grid grid-cols-1 gap-unit-md md:grid-cols-3">
 
     {{-- TOTAL PROGRAM --}}
-    <div class="group relative overflow-hidden rounded-xl bg-surface-container-low p-unit-lg shadow-sm transition-shadow hover:shadow-md">
-
-        <div class="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-primary/5 transition-transform group-hover:scale-150"></div>
-
-        <div class="relative z-10 flex items-center justify-between">
-            <span class="text-xs font-medium uppercase tracking-widest text-on-surface-variant">
-                Total Program KRM
-            </span>
-
-            <span class="material-symbols-outlined text-primary">
-                park
-            </span>
-        </div>
-
-        <div class="relative z-10 mt-2 text-5xl font-bold text-on-surface">
-            {{ $totalProgram ?? 0 }}
-        </div>
-
-        <span class="relative z-10 flex items-center gap-1 text-sm text-primary">
-            <span class="material-symbols-outlined text-[16px]">
-                arrow_upward
-            </span>
-            Program dalam sistem
-        </span>
-
-    </div>
+    <x-admin.stat-card
+        title="Total Program KRM"
+        :value="$totalProgram ?? 0"
+        description="Program dalam sistem"
+        descriptionIcon="arrow_upward"
+        descriptionColor="text-primary"
+        icon="park"
+        color="primary"
+    />
 
 
     {{-- AKTIVITAS BULAN INI --}}
-    <div class="group relative overflow-hidden rounded-xl bg-surface-container-low p-unit-lg shadow-sm transition-shadow hover:shadow-md">
-
-        <div class="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-tertiary/5 transition-transform group-hover:scale-150"></div>
-
-        <div class="relative z-10 flex items-center justify-between">
-            <span class="text-xs font-medium uppercase tracking-widest text-on-surface-variant">
-                Aktivitas Bulan Ini
-            </span>
-
-            <span class="material-symbols-outlined text-tertiary">
-                analytics
-            </span>
-        </div>
-
-        <div class="relative z-10 mt-2 text-5xl font-bold text-on-surface">
-            {{ $aktivitasBulanIni ?? 0 }}
-        </div>
-
-        <span class="relative z-10 flex items-center gap-1 text-sm text-on-surface-variant">
-            <span class="material-symbols-outlined text-[16px]">
-                trending_up
-            </span>
-            Data dan pembaruan
-        </span>
-
-    </div>
+    <x-admin.stat-card
+        title="Aktivitas Bulan Ini"
+        :value="$aktivitasBulanIni ?? 0"
+        description="Data dan pembaruan"
+        descriptionIcon="trending_up"
+        descriptionColor="text-on-surface-variant"
+        icon="analytics"
+        color="tertiary"
+    />
 
 
     {{-- MITRA CSR --}}
-    <div class="group relative overflow-hidden rounded-xl bg-surface-container-low p-unit-lg shadow-sm transition-shadow hover:shadow-md">
-
-        <div class="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-secondary/5 transition-transform group-hover:scale-150"></div>
-
-        <div class="relative z-10 flex items-center justify-between">
-            <span class="text-xs font-medium uppercase tracking-widest text-on-surface-variant">
-                Mitra CSR
-            </span>
-
-            <span class="material-symbols-outlined text-secondary">
-                handshake
-            </span>
-        </div>
-
-        <div class="relative z-10 mt-2 text-5xl font-bold text-on-surface">
-            {{ $totalMitra ?? 0 }}
-        </div>
-
-        <span class="relative z-10 flex items-center gap-1 text-sm text-on-surface-variant">
-            <span class="material-symbols-outlined text-[16px]">
-                group
-            </span>
-            Mitra terdaftar aktif
-        </span>
-
-    </div>
+    <x-admin.stat-card
+        title="Mitra CSR"
+        :value="$totalMitra ?? 0"
+        description="Mitra terdaftar aktif"
+        descriptionIcon="group"
+        descriptionColor="text-on-surface-variant"
+        icon="handshake"
+        color="secondary"
+    />
 
 </div>
 

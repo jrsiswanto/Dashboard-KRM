@@ -15,12 +15,12 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             ProgramSeeder::class,
-            ProgramContentSeeder::class, // Tambahkan baris ini
-            ActivitySeeder::class, // Tambahkan baris ini
+            ProgramContentSeeder::class, 
+            ActivitySeeder::class, 
             MitraSeeder::class,
             UserSeeder::class, 
-            ContactSeeder::class,// Tambahkan baris ini
-            PengajuanCsrSeeder::class, // Tambahkan baris ini
+            ContactSeeder::class,
+            PengajuanCsrSeeder::class, 
             ]);
         // 1. Membuat satu akun Admin spesifik untuk uji coba Login
         User::factory()->create([

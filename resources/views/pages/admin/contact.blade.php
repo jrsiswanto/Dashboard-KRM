@@ -4,22 +4,10 @@
 
 @section('content')
 
-    {{-- HEADER HALAMAN --}}
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-
-        <div class="flex flex-col gap-unit-md">
-
-            <h1 class="text-3xl font-semibold text-on-surface">
-                Pesan Masuk
-            </h1>
-
-            <p class="text-base text-on-surface-variant">
-                Daftar pesan yang dikirim melalui halaman Hubungi Kami Kebun Raya Mangrove Surabaya.
-            </p>
-
-        </div>
-
-    </div>
+    <x-admin.page-header
+    title="Pesan Masuk"
+    description="Daftar pesan yang dikirim melalui halaman Hubungi Kami Kebun Raya Mangrove Surabaya."
+/>
 
 
     {{-- NOTIFIKASI SUKSES --}}
@@ -45,305 +33,229 @@
 
 
     {{-- RINGKASAN --}}
-    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+<div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
 
-        {{-- TOTAL --}}
-        <div class="rounded-xl bg-surface-container-low p-unit-lg">
+    {{-- TOTAL PESAN --}}
+<x-admin.stat-card
+    title="Total Pesan"
+    :value="$contacts->count()"
+    description="Semua pesan masuk"
+    descriptionIcon="mail"
+    descriptionColor="text-primary"
+    icon="mail"
+    color="primary"
+/>
 
-            <div class="flex items-center gap-3">
+{{-- PESAN BARU --}}
+<x-admin.stat-card
+    title="Pesan Baru"
+    :value="$contacts->where('status', 'baru')->count()"
+    description="Belum dibaca"
+    descriptionIcon="mark_email_unread"
+    descriptionColor="text-on-surface-variant"
+    icon="mark_email_unread"
+    color="tertiary"
+/>
 
-                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+{{-- PESAN DIBACA --}}
+<x-admin.stat-card
+    title="Pesan Dibaca"
+    :value="$contacts->where('status', 'dibaca')->count()"
+    description="Telah ditinjau"
+    descriptionIcon="mark_email_read"
+    descriptionColor="text-on-surface-variant"
+    icon="mark_email_read"
+    color="secondary"
+/>
 
-                    <span class="material-symbols-outlined">
-                        mail
-                    </span>
-
-                </div>
-
-                <div>
-
-                    <p class="text-xs font-medium uppercase tracking-wider text-on-surface-variant">
-                        Total Pesan
-                    </p>
-
-                    <p class="mt-1 text-2xl font-semibold text-on-surface">
-                        {{ $totalPesan }}
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        {{-- BARU --}}
-        <div class="rounded-xl bg-surface-container-low p-unit-lg">
-
-            <div class="flex items-center gap-3">
-
-                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-
-                    <span class="material-symbols-outlined">
-                        mark_email_unread
-                    </span>
-
-                </div>
-
-                <div>
-
-                    <p class="text-xs font-medium uppercase tracking-wider text-on-surface-variant">
-                        Pesan Baru
-                    </p>
-
-                    <p class="mt-1 text-2xl font-semibold text-on-surface">
-                        {{ $pesanBaru }}
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        {{-- DIBACA --}}
-        <div class="rounded-xl bg-surface-container-low p-unit-lg">
-
-            <div class="flex items-center gap-3">
-
-                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-surface-container-high text-on-surface-variant">
-
-                    <span class="material-symbols-outlined">
-                        draft
-                    </span>
-
-                </div>
-
-                <div>
-
-                    <p class="text-xs font-medium uppercase tracking-wider text-on-surface-variant">
-                        Sudah Dibaca
-                    </p>
-
-                    <p class="mt-1 text-2xl font-semibold text-on-surface">
-                        {{ $pesanDibaca }}
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
+</div>
 
 
     {{-- TABEL PESAN --}}
-    <div class="mt-6 overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm">
+    <x-admin.table>
 
-        <div class="flex items-center justify-between bg-surface-container-low p-unit-lg">
+    <x-slot:header>
 
-            <h2 class="text-xl font-semibold text-on-surface">
-                Daftar Pesan
-            </h2>
+        <h2 class="text-xl font-semibold text-on-surface">
+            Daftar Pesan
+        </h2>
 
-            <span class="text-xs font-medium text-on-surface-variant">
-                Total: {{ $totalPesan }} Data
-            </span>
+        <span class="text-xs font-medium text-on-surface-variant">
+            Total: {{ $totalPesan }} Data
+        </span>
 
-        </div>
-
-
-        <div class="overflow-x-auto">
-
-            <table class="w-full text-left">
-
-                <thead class="bg-surface-container-low text-xs font-medium uppercase text-on-surface-variant">
-
-                    <tr>
-
-                        <th class="px-unit-lg py-unit-sm">
-                            Pengirim
-                        </th>
-
-                        <th class="px-unit-lg py-unit-sm">
-                            Topik
-                        </th>
-
-                        <th class="px-unit-lg py-unit-sm">
-                            Tanggal
-                        </th>
-
-                        <th class="px-unit-lg py-unit-sm">
-                            Status
-                        </th>
-
-                        <th class="px-unit-lg py-unit-sm text-right">
-                            Aksi
-                        </th>
-
-                    </tr>
-
-                </thead>
+    </x-slot:header>
 
 
-                <tbody class="text-sm text-on-surface">
+    <x-slot:head>
 
-                    @forelse ($contacts as $contact)
+        <tr>
 
-                        <tr class="group border-t border-outline-variant/40 transition-colors hover:bg-surface-container">
+            <th class="px-unit-lg py-unit-sm">
+                Pengirim
+            </th>
 
-                            {{-- PENGIRIM --}}
-                            <td class="px-unit-lg py-unit-md">
+            <th class="px-unit-lg py-unit-sm">
+                Topik
+            </th>
 
-                                <div class="flex flex-col">
+            <th class="px-unit-lg py-unit-sm">
+                Tanggal
+            </th>
 
-                                    <span class="font-medium text-on-surface">
-                                        {{ $contact->nama }}
-                                    </span>
+            <th class="px-unit-lg py-unit-sm">
+                Status
+            </th>
 
-                                    <span class="text-xs text-on-surface-variant">
-                                        {{ $contact->email }}
-                                    </span>
+            <th class="px-unit-lg py-unit-sm text-right">
+                Aksi
+            </th>
 
-                                </div>
+        </tr>
 
-                            </td>
-
-
-                            {{-- TOPIK --}}
-                            <td class="px-unit-lg py-unit-md text-on-surface-variant">
-                                {{ $contact->topik }}
-                            </td>
-
-
-                            {{-- TANGGAL --}}
-                            <td class="px-unit-lg py-unit-md text-on-surface-variant">
-                                {{ $contact->created_at->translatedFormat('d F Y, H:i') }}
-                            </td>
+    </x-slot:head>
 
 
-                            {{-- STATUS --}}
-                            <td class="px-unit-lg py-unit-md">
+    @forelse ($contacts as $contact)
 
-                                @if ($contact->status === 'baru')
+        <tr class="group border-t border-outline-variant/40 transition-colors hover:bg-surface-container">
 
-                                    <span class="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-                                        Baru
-                                    </span>
+            {{-- PENGIRIM --}}
+            <td class="px-unit-lg py-unit-md">
 
-                                @else
+                <div class="flex flex-col">
 
-                                    <span class="inline-flex items-center rounded-full bg-surface-container-high px-3 py-1 text-xs font-medium text-on-surface-variant">
-                                        Dibaca
-                                    </span>
+                    <span class="font-medium text-on-surface">
+                        {{ $contact->nama }}
+                    </span>
 
-                                @endif
+                    <span class="text-xs text-on-surface-variant">
+                        {{ $contact->email }}
+                    </span>
 
-                            </td>
+                </div>
 
-
-                            {{-- AKSI --}}
-                            <td class="px-unit-lg py-unit-md text-right">
-
-                                <div class="flex items-center justify-end gap-2">
-
-                                    {{-- LIHAT PESAN --}}
-                                    <button
-                                        type="button"
-                                        onclick="openMessageModal(
-                                            {{ $contact->id }},
-                                            @js($contact->nama),
-                                            @js($contact->email),
-                                            @js($contact->telepon ?? '-'),
-                                            @js($contact->topik),
-                                            @js($contact->pesan),
-                                            @js($contact->created_at->translatedFormat('d F Y, H:i')),
-                                            @js($contact->status)
-                                        )"
-                                        title="Lihat Pesan"
-                                        class="rounded-lg p-1 text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-primary"
-                                    >
-
-                                        <span class="material-symbols-outlined text-[18px]">
-                                            visibility
-                                        </span>
-
-                                    </button>
+            </td>
 
 
-                                    {{-- TANDAI DIBACA --}}
-                                    @if ($contact->status === 'baru')
-
-                                        <form
-                                            action="{{ route('admin.contact.read', $contact) }}"
-                                            method="POST"
-                                            class="inline"
-                                        >
-
-                                            @csrf
-                                            @method('PATCH')
-
-                                            <button
-                                                type="submit"
-                                                title="Tandai sebagai Dibaca"
-                                                class="rounded-lg p-1 text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-primary"
-                                            >
-
-                                                <span class="material-symbols-outlined text-[18px]">
-                                                    mark_email_read
-                                                </span>
-
-                                            </button>
-
-                                        </form>
-
-                                    @endif
+            {{-- TOPIK --}}
+            <td class="px-unit-lg py-unit-md text-on-surface-variant">
+                {{ $contact->topik }}
+            </td>
 
 
-                                    {{-- HAPUS --}}
-                                    <button
-                                        type="button"
-                                        onclick="openDeleteModal({{ $contact->id }})"
-                                        title="Hapus"
-                                        class="rounded-lg p-1 text-on-surface-variant transition-colors hover:bg-error-container hover:text-error"
-                                    >
+            {{-- TANGGAL --}}
+            <td class="px-unit-lg py-unit-md text-on-surface-variant">
+                {{ $contact->created_at->translatedFormat('d F Y, H:i') }}
+            </td>
 
-                                        <span class="material-symbols-outlined text-[18px]">
-                                            delete
-                                        </span>
 
-                                    </button>
+            {{-- STATUS --}}
+            <td class="px-unit-lg py-unit-md">
 
-                                </div>
+                @if ($contact->status === 'baru')
 
-                            </td>
+                    <span class="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                        Baru
+                    </span>
 
-                        </tr>
+                @else
 
-                    @empty
+                    <span class="inline-flex items-center rounded-full bg-surface-container-high px-3 py-1 text-xs font-medium text-on-surface-variant">
+                        Dibaca
+                    </span>
 
-                        <tr>
+                @endif
 
-                            <td
-                                colspan="5"
-                                class="px-unit-lg py-8 text-center text-sm text-on-surface-variant"
+            </td>
+
+
+            {{-- AKSI --}}
+            <td class="px-unit-lg py-unit-md text-right">
+
+                <div class="flex items-center justify-end gap-2">
+
+                    {{-- LIHAT --}}
+                    <button
+                        type="button"
+                        onclick="openMessageModal(
+                            {{ $contact->id }},
+                            @js($contact->nama),
+                            @js($contact->email),
+                            @js($contact->telepon ?? '-'),
+                            @js($contact->topik),
+                            @js($contact->pesan),
+                            @js($contact->created_at->translatedFormat('d F Y, H:i')),
+                            @js($contact->status)
+                        )"
+                        title="Lihat Pesan"
+                        class="rounded-lg p-1 text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-primary"
+                    >
+                        <span class="material-symbols-outlined text-[18px]">
+                            visibility
+                        </span>
+                    </button>
+
+
+                    {{-- TANDAI DIBACA --}}
+                    @if ($contact->status === 'baru')
+
+                        <form
+                            action="{{ route('admin.contact.read', $contact) }}"
+                            method="POST"
+                            class="inline"
+                        >
+
+                            @csrf
+                            @method('PATCH')
+
+                            <button
+                                type="submit"
+                                title="Tandai sebagai Dibaca"
+                                class="rounded-lg p-1 text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-primary"
                             >
-                                Belum ada pesan masuk.
-                            </td>
+                                <span class="material-symbols-outlined text-[18px]">
+                                    mark_email_read
+                                </span>
+                            </button>
 
-                        </tr>
+                        </form>
 
-                    @endforelse
+                    @endif
 
-                </tbody>
 
-            </table>
+                    {{-- HAPUS --}}
+                    <button
+                        type="button"
+                        onclick="openDeleteModal({{ $contact->id }})"
+                        title="Hapus"
+                        class="rounded-lg p-1 text-on-surface-variant transition-colors hover:bg-error-container hover:text-error"
+                    >
+                        <span class="material-symbols-outlined text-[18px]">
+                            delete
+                        </span>
+                    </button>
 
-        </div>
+                </div>
 
-    </div>
+            </td>
+
+        </tr>
+
+    @empty
+
+        <tr>
+            <td
+                colspan="5"
+                class="px-unit-lg py-8 text-center text-sm text-on-surface-variant"
+            >
+                Belum ada pesan masuk.
+            </td>
+        </tr>
+
+    @endforelse
+
+</x-admin.table>
 
 
     {{-- ========================================================= --}}

@@ -24,8 +24,6 @@ class MitraController extends Controller
             now()->year
         )->count();
 
-        $programDidukung = Mitra::distinct('program_krm')
-            ->count('program_krm');
 
 
         // ==============================
@@ -59,7 +57,6 @@ class MitraController extends Controller
         return view('pages.admin.csr', compact(
             'totalMitraAktif',
             'laporanTahunIni',
-            'programDidukung',
             'mitras',
 
             'totalPengajuan',
