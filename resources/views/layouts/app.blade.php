@@ -7,7 +7,7 @@
     <meta name="description" content="{{ $metaDescription ?? 'Kebun Raya Mangrove (KRM) Surabaya - kawasan konservasi mangrove yang mengintegrasikan pelestarian alam, inovasi teknologi ramah lingkungan, dan pemberdayaan ekonomi masyarakat pesisir.' }}">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/jpeg" href="{{ asset('assets/logo krm.jpg') }}">
+    <link rel="icon" type="image/jpeg" href="{{ asset('assets/logo-krm.jpg') }}">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

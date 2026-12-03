@@ -173,7 +173,7 @@
                             </td>
                             
                             <td class="px-6 py-4 text-xs text-on-surface-variant">
-                                {{ $user->last_active ?? 'Belum pernah login' }}
+                                {{ $user->last_seen ? $user->last_seen->diffForHumans() : 'Belum pernah login' }}
                             </td>
 
                             <td class="px-6 py-4 text-right">

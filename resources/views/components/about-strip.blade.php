@@ -1,5 +1,5 @@
 @props([
-    'image' => 'assets/Home2.jpg',
+    'image' => 'assets/home2.jpg',
     'related' => [],
 ])
 

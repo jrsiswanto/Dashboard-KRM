@@ -50,6 +50,18 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        $user = Auth::user();
+        if (! $user || ! $user->isActive()) {
+            Auth::logout();
+            RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'status' => 'Akun Anda sedang nonaktif. Silakan hubungi administrator.',
+            ]);
+        }
+
+        $user->forceFill(['last_seen' => now()])->saveQuietly();
+
         RateLimiter::clear($this->throttleKey());
     }
 

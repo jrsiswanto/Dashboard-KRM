@@ -6,7 +6,7 @@
 @section('content')
 
     <x-hero
-        image="assets/Terangin Hero.jpg"
+        image="assets/terangin-hero.jpg"
         title="Terangin: Penerangan Energi Angin Pesisir"
         description="Inovasi pembangkit listrik tenaga angin mandiri yang memanfaatkan hembusan angin pesisir pantai utara Surabaya untuk mendukung penerangan dan operasional kawasan secara ramah lingkungan."
         primaryLabel="Lihat Fasilitas"
@@ -25,7 +25,7 @@
                 <div class="col-md-6">
                     <div class="krm-card-plain h-100 p-0" style="overflow:hidden;">
                         <div style="position:relative;">
-                            <img src="{{ asset('assets/Terangin 1.jpg') }}" alt="Modul anatomi dan fisiologi mangrove" loading="lazy" style="width:100%;height:220px;object-fit:cover;display:block;">
+                            <img src="{{ asset('assets/terangin-1.jpg') }}" alt="Modul anatomi dan fisiologi mangrove" loading="lazy" style="width:100%;height:220px;object-fit:cover;display:block;">
                             <span class="badge-soft" style="position:absolute;top:16px;left:16px;background:#fff;border-radius:6px;padding:4px 10px;">Dasar</span>
                         </div>
                         <div class="p-4">
@@ -43,7 +43,7 @@
                 <div class="col-md-6">
                     <div class="krm-card-plain h-100 p-0" style="overflow:hidden;">
                         <div style="position:relative;">
-                            <img src="{{ asset('assets/Terangin 2.jpg') }}" alt="Penerangan Energi Angin Pesisir Terangin" loading="lazy" style="width:100%;height:220px;object-fit:cover;display:block;">
+                            <img src="{{ asset('assets/terangin-2.jpg') }}" alt="Penerangan Energi Angin Pesisir Terangin" loading="lazy" style="width:100%;height:220px;object-fit:cover;display:block;">
                             <span class="badge-soft" style="position:absolute;top:16px;left:16px;background:#fff;border-radius:6px;padding:4px 10px;">Menengah</span>
                         </div>
                         <div class="p-4">

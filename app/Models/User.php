@@ -22,10 +22,16 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role',         // Tambahkan ini
-        'status',       // Tambahkan ini
-        'last_seen',    // Tambahkan ini
+        'role',
+        'status',
+        'last_seen',
     ];
+
+    protected $attributes = [
+        'role' => 'operator-field',
+        'status' => 'aktif',
+    ];
+
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -46,6 +52,12 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'last_seen' => 'datetime',
         ];
+    }
+
+    public function isActive(): bool
+    {
+        return strtolower((string) $this->status) === 'aktif';
     }
 }

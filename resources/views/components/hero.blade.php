@@ -1,5 +1,5 @@
 @props([
-    'image' => 'assets/Home.jpg',
+    'image' => 'assets/home.jpg',
     'eyebrow' => null,
     'title' => '',
     'highlight' => null,

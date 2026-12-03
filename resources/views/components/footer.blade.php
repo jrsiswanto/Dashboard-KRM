@@ -2,7 +2,7 @@
     <div class="container">
         <div class="krm-footer__grid">
             <div class="krm-footer__brand">
-                <img src="{{ asset('assets/logo krm.jpg') }}" alt="Logo Kebun Raya Mangrove Surabaya" class="krm-footer__logo">
+                <img src="{{ asset('assets/logo-krm.jpg') }}" alt="Logo Kebun Raya Mangrove Surabaya" class="krm-footer__logo">
                 <p>Kebun Raya Mangrove Surabaya &mdash; konservasi alam, inovasi teknologi, pemberdayaan pesisir.</p>
             </div>
 

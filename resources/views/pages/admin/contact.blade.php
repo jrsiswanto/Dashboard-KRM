@@ -35,10 +35,10 @@
     {{-- RINGKASAN --}}
 <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
 
-    {{-- TOTAL PESAN --}}
+{{-- TOTAL PESAN --}}
 <x-admin.stat-card
     title="Total Pesan"
-    :value="$contacts->count()"
+    :value="$totalPesan"
     description="Semua pesan masuk"
     descriptionIcon="mail"
     descriptionColor="text-primary"
@@ -49,7 +49,7 @@
 {{-- PESAN BARU --}}
 <x-admin.stat-card
     title="Pesan Baru"
-    :value="$contacts->where('status', 'baru')->count()"
+    :value="$pesanBaru"
     description="Belum dibaca"
     descriptionIcon="mark_email_unread"
     descriptionColor="text-on-surface-variant"
@@ -60,7 +60,7 @@
 {{-- PESAN DIBACA --}}
 <x-admin.stat-card
     title="Pesan Dibaca"
-    :value="$contacts->where('status', 'dibaca')->count()"
+    :value="$pesanDibaca"
     description="Telah ditinjau"
     descriptionIcon="mark_email_read"
     descriptionColor="text-on-surface-variant"
@@ -254,6 +254,12 @@
         </tr>
 
     @endforelse
+
+    @if ($contacts->hasPages())
+        <x-slot:pagination>
+            {{ $contacts->links() }}
+        </x-slot:pagination>
+    @endif
 
 </x-admin.table>
 

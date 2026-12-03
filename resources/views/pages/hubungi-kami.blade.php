@@ -6,7 +6,7 @@
 @section('content')
 
     <x-hero
-        image="assets/Hubungi Kami Hero.jpg"
+        image="assets/hubungi-kami-hero.jpg"
         eyebrow="KEBUN RAYA MANGROVE SURABAYA"
         title="Hubungi Kami"
         description="Punya pertanyaan seputar kunjungan, kemitraan CSR, karbon trading, atau produk olahan mangrove? Tim kami siap membantu."

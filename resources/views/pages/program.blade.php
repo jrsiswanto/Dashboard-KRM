@@ -6,7 +6,7 @@
 @section('content')
 
     <x-hero
-        image="assets/Home.jpg"
+        image="assets/home.jpg"
         eyebrow="PROGRAM UNGGULAN"
         title="Program yang Menjaga Kawasan, Menghidupi Pesisir"
         highlight="Menghidupi Pesisir"

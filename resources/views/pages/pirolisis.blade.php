@@ -1,30 +1,20 @@
 @extends('layouts.app')
 
-{{-- 1. Ambil data program Pirolisis (ID 1) dari database --}}
-@php
-    $program = \App\Models\Program::find(1);
-    $active = 'program';
-@endphp
+@php($active = 'program')
 
-{{-- 2. Gunakan judul dari database untuk tag <title> --}}
-@section('title', $program->judul . ' | KRM Surabaya')
+@section('title', ($program?->judul ?? 'Pirolisis: Dari Limbah Menjadi Energi') . ' | KRM Surabaya')
 
 @section('content')
 
-    {{-- 3. Komponen Hero menggunakan data dari database --}}
     <x-hero
-        :image="'assets/' . $program->gambar_utama"
-        :title="$program->judul"
-        :description="$program->deskripsi"
+        :image="'assets/' . ($program?->gambar_utama ?? 'pirolisis-hero.jpg')"
+        :title="$program?->judul ?? 'Pirolisis: Dari Limbah Menjadi Energi'"
+        :description="$program?->deskripsi ?? 'Mengubah limbah biomassa dan sisa tanaman mangrove menjadi biochar, bio-oil, dan syngas.'"
         primaryLabel="Lihat Program Kami"
         :primaryUrl="route('program')"
         secondaryLabel="Pelajari Biodiversitas"
         :secondaryUrl="route('biodiversitas')"
     />
-
-    {{-- ========================================================= --}}
-    {{-- KONTEN DI BAWAH INI TETAP STATIS KHUSUS UNTUK PIROLISIS   --}}
-    {{-- ========================================================= --}}
 
     <x-info-bar :items="[
         ['label' => 'SUHU PROSES', 'value' => '300–600°C'],
@@ -41,12 +31,11 @@
                     <p class="krm-muted">Pirolisis adalah proses dekomposisi termokimia bahan organik pada suhu tinggi tanpa atau dengan sedikit oksigen. Dengan mencegah pembakaran sempurna, proses ini memisahkan biomassa menjadi tiga produk bernilai: padatan (biochar), cairan (bio-oil), dan gas (syngas).</p>
                     <p class="krm-muted">Di KRM Surabaya, reaktor pirolisis mengolah ranting, daun kering, dan sisa produksi olahan mangrove yang sebelumnya menjadi limbah kawasan.</p>
                 </div>
-                
-                {{-- Pembaruan: Foto Reaktor Mesin Pirolisis Utama --}}
+
                 <div class="krm-split__image krm-card-plain p-0" style="overflow:hidden;">
-                    <img src="{{ asset('assets/Pirolisis Utama.jpg') }}" 
-                         alt="Reaktor Pirolisis KRM Surabaya" 
-                         loading="lazy" 
+                    <img src="{{ asset('assets/pirolisis-utama.jpg') }}"
+                         alt="Reaktor Pirolisis KRM Surabaya"
+                         loading="lazy"
                          style="width:100%;height:340px;object-fit:cover;display:block;">
                 </div>
             </div>
@@ -69,9 +58,9 @@
                 <span class="krm-section-eyebrow">TENTANG KRM SURABAYA</span>
                 <h2 class="krm-section-title">Ekosistem Hidup di Jantung <span style="color:var(--krm-emerald);">Pesisir Utara</span></h2>
                 <x-output-cards :items="[
-                    ['image' => 'assets/Pirolisis 1.jpg', 'title' => 'Biochar (Arang)', 'desc' => 'Digunakan sebagai pembenah tanah dan media tanam yang menyimpan karbon jangka panjang.'],
-                    ['image' => 'assets/Pirolisis 2.jpg', 'title' => 'Bio-oil', 'desc' => 'Cairan hasil kondensasi asap berpotensi diolah lebih lanjut menjadi bahan bakar cair.'],
-                    ['image' => 'assets/Pirolisis 3.jpg', 'title' => 'Syngas', 'desc' => 'Gas sintesis yang dapat dibakar kembali untuk membantu menjaga suhu reaktor tetap stabil.'],
+                    ['image' => 'assets/pirolisis-1.jpg', 'title' => 'Biochar (Arang)', 'desc' => 'Digunakan sebagai pembenah tanah dan media tanam yang menyimpan karbon jangka panjang.'],
+                    ['image' => 'assets/pirolisis-2.jpg', 'title' => 'Bio-oil', 'desc' => 'Cairan hasil kondensasi asap berpotensi diolah lebih lanjut menjadi bahan bakar cair.'],
+                    ['image' => 'assets/pirolisis-3.jpg', 'title' => 'Syngas', 'desc' => 'Gas sintesis yang dapat dibakar kembali untuk membantu menjaga suhu reaktor tetap stabil.'],
                 ]" />
             </div>
         </div>
@@ -86,7 +75,7 @@
     />
 
     <x-about-strip
-        image="assets/Home2.jpg"
+        image="assets/home2.jpg"
         :related="[
             ['icon' => 'fa-solar-panel', 'title' => 'Solar Cell', 'desc' => 'Panel surya untuk kebutuhan listrik mandiri kawasan.', 'url' => route('solar-cell')],
             ['icon' => 'fa-wind', 'title' => 'Terangin', 'desc' => 'Energi angin pesisir untuk penerangan kawasan.', 'url' => route('terangin')],

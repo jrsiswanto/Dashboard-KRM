@@ -6,7 +6,7 @@
 @section('content')
 
     <x-hero
-        image="assets/Silvo Fishery.jpg"
+        image="assets/silvo-fishery.jpg"
         title="Silvo Fishery: Panen Jalan, Mangrove Tetap Berdiri"
         description="Sistem tambak yang menyisakan sabuk mangrove di sekeliling petak air — akar mangrove menyaring air tambak dan menahan abrasi, sementara petani tetap memanen udang, bandeng, dan kepiting dari petak yang sama."
         primaryLabel="Lihat Siklus Budidaya"
@@ -126,7 +126,7 @@
     </section>
 
     <x-about-strip
-        image="assets/Home2.jpg"
+        image="assets/home2.jpg"
         :related="[
             ['icon' => 'fa-sun', 'title' => 'Biodiversitas Mangrove', 'desc' => 'Koleksi spesies mangrove yang tumbuh di kawasan KRM.', 'url' => route('biodiversitas')],
             ['icon' => 'fa-right-left', 'title' => 'Produk Olahan Mangrove', 'desc' => 'Hasil olahan komunitas dari buah dan daun mangrove.', 'url' => route('produk-olahan')],

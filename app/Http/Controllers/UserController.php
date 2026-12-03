@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\UserRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
@@ -14,9 +14,10 @@ class UserController extends Controller
         $query = User::query();
 
         if ($request->filled('search')) {
-            $query->where(function ($q) use ($request) {
-                $q->where('name', 'like', '%' . $request->search . '%')
-                  ->orWhere('email', 'like', '%' . $request->search . '%');
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
             });
         }
 
@@ -28,22 +29,15 @@ class UserController extends Controller
             $query->where('status', $request->status);
         }
 
-        $users = $query->latest()->paginate(10);
+        $users = $query->latest()->paginate(10)->withQueryString();
         $totalUsers = User::count();
 
         return view('pages.admin.manajemen', compact('users', 'totalUsers'));
     }
 
-    public function store(Request $request)
+    public function store(UserRequest $request)
     {
-        $validated = $request->validate([
-            'name'     => 'required|string|max:255',
-            'email'    => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8',
-            'role'     => 'required|in:operator-field,super-admin',
-            'status'   => 'required|in:aktif,nonaktif',
-        ]);
-
+        $validated = $request->validated();
         $validated['password'] = Hash::make($validated['password']);
 
         User::create($validated);
@@ -51,17 +45,14 @@ class UserController extends Controller
         return redirect()->route('manajemen')->with('success', 'Pengguna berhasil ditambahkan.');
     }
 
-    public function update(Request $request, $id)
+    public function update(UserRequest $request, $id)
     {
         $user = User::findOrFail($id);
+        $validated = $request->validated();
 
-        $validated = $request->validate([
-            'name'     => 'required|string|max:255',
-            'email'    => ['required', 'email', Rule::unique('users')->ignore($user->id)],
-            'password' => 'nullable|string|min:8',
-            'role'     => 'required|in:operator-field,super-admin',
-            'status'   => 'required|in:aktif,nonaktif',
-        ]);
+        if ($user->id === auth()->id() && $validated['status'] === 'nonaktif') {
+            return back()->withErrors(['status' => 'Anda tidak dapat menonaktifkan akun sendiri.']);
+        }
 
         if ($request->filled('password')) {
             $validated['password'] = Hash::make($validated['password']);
@@ -77,6 +68,11 @@ class UserController extends Controller
     public function destroy($id)
     {
         $user = User::findOrFail($id);
+
+        if ($user->id === auth()->id()) {
+            return back()->withErrors(['delete' => 'Anda tidak dapat menghapus akun sendiri.']);
+        }
+
         $user->delete();
 
         return redirect()->route('manajemen')->with('success', 'Pengguna berhasil dihapus.');

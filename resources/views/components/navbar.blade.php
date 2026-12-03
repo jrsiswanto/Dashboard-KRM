@@ -10,7 +10,7 @@
     <nav class="navbar navbar-expand-lg">
         <div class="container krm-navbar__inner">
             <a class="krm-navbar__brand" href="{{ route('home') }}">
-                <img src="{{ asset('assets/logo krm.jpg') }}" alt="Logo Kebun Raya Mangrove Surabaya" class="krm-navbar__logo">
+                <img src="{{ asset('assets/logo-krm.jpg') }}" alt="Logo Kebun Raya Mangrove Surabaya" class="krm-navbar__logo">
             </a>
 
             <div class="collapse navbar-collapse" id="krmNavMenu">

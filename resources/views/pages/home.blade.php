@@ -6,7 +6,7 @@
 @section('content')
 
     <x-hero
-        image="assets/Home.jpg"
+        image="assets/home.jpg"
         eyebrow="KEBUN RAYA MANGROVE SURABAYA"
         title="Melangkah Bersama Menjaga Masa Depan Hijau Surabaya"
         highlight="Menjaga Masa Depan Hijau"
@@ -83,7 +83,7 @@
     </section>
 
     <x-about-strip 
-        image="assets/Home2.jpg"
+        image="assets/home2.jpg"
         :related="[
             ['icon' => 'fa-sun', 'title' => 'Biodiversitas Mangrove', 'desc' => 'Koleksi spesies mangrove yang tumbuh di kawasan KRM.', 'url' => route('biodiversitas')],
             ['icon' => 'fa-right-left', 'title' => 'Produk Olahan Mangrove', 'desc' => 'Hasil olahan komunitas dari buah dan daun mangrove.', 'url' => route('produk-olahan')],

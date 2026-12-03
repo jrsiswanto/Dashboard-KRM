@@ -12,10 +12,10 @@ class Mitra extends Model
     protected $table = 'mitras';
 
     protected $fillable = [
-        'nama_perusahaan',
-        'program_krm',
-        'dukungan',
-        'periode',
-        'status'
+        'nama_instansi',
+        'jenis_kontribusi',
+        'jumlah',
+        'tahun',
+        'status',
     ];
 }

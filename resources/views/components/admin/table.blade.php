@@ -24,4 +24,10 @@
         </table>
     </div>
 
+    @if (isset($pagination))
+        <div class="border-t border-outline-variant bg-surface-container-low px-unit-lg py-3.5">
+            {{ $pagination }}
+        </div>
+    @endif
+
 </div>

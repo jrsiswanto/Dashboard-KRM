@@ -1,0 +1,11 @@
+1. hapus fitur register karena semua bisa login dan otak atik aplikasi cms yang ada
+2. tambahkan user crud biar yang kasih akses admin saja serta role base akses akun yang telah tergenerate itu bisa akses apa saja
+3. Pendaftaran kegiatan edukasi — jadwal kegiatan hanya ditampilkan, tidak ada tombol daftar
+4. Toko online produk olahan — belum ada keranjang belanja, pilih jumlah, atau checkout. "Beli Sekarang" cuma
+    mengarahkan ke form kontak biasa
+5. Pencarian dan filter spesies — pengunjung tidak bisa cari spesies mangrove atau fauna tertentu
+6. Galeri foto/video — tidak ada kumpulan foto atau video kegiatan
+7. Peta lokasi — halaman kontak tidak menampilkan peta, hanya alamat teks
+8. Daftar mitra CSR dan mitra pendidikan — disebut "24+ mitra" tapi tidak ada daftar nama atau logonya
+9. Versi bahasa Inggris — penting karena target CSR dan karbon trading juga perusahaan/pihak asing
+10. Laporan yang bisa diunduh — tombol "Unduh Laporan" ada di beberapa halaman tapi belum terhubung ke file apa pun

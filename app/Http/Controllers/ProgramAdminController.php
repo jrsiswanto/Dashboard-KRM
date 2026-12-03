@@ -2,100 +2,123 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\SaveProgramRequest;
 use App\Models\Program;
 use App\Models\ProgramContent;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use App\Services\AssetManager;
+use Illuminate\Support\Facades\DB;
 
 class ProgramAdminController extends Controller
 {
-    // Menampilkan halaman
     public function index()
     {
         $programs = Program::all();
-    
-    // Perbaiki path view dari 'admin.program' ke 'pages.admin.tambahprogram'
-    return view('pages.admin.tambahprogram', compact('programs'));
+
+        return view('pages.admin.tambahprogram', compact('programs'));
     }
 
-    // Mengembalikan data JSON untuk JavaScript
     public function getProgramData($id)
     {
-        $program = Program::with('contents')->findOrFail($id);
-        return response()->json($program);
+        return response()->json(Program::with('contents')->findOrFail($id));
     }
 
-    // Menyimpan (Create baru) atau Mengupdate data
-    public function save(Request $request)
+    public function save(SaveProgramRequest $request)
     {
-        $request->validate([
-            'nama' => 'required|string|max:150',
-            'judul' => 'required|string|max:150',
-            'deskripsi' => 'required|string',
-            'status' => 'required|boolean',
-            'gambar_utama' => 'nullable|image|max:2048',
-        ]);
+        $data = $request->validated();
 
-        // Jika ada ID, berarti Update. Jika tidak, berarti Create.
-        $program = $request->program_id ? Program::findOrFail($request->program_id) : new Program();
-        
-        $program->nama = $request->nama;
-        $program->judul = $request->judul;
-        $program->deskripsi = $request->deskripsi;
-        $program->status = $request->status;
+        DB::transaction(function () use ($request, $data) {
+            $program = ! empty($data['program_id'])
+                ? Program::findOrFail($data['program_id'])
+                : new Program();
 
-        // Upload Gambar Utama Hero
-        if ($request->hasFile('gambar_utama')) {
-            // Hapus gambar lama jika ada
-            if ($program->gambar_utama && Storage::disk('public')->exists('assets/'.$program->gambar_utama)) {
-                Storage::disk('public')->delete('assets/'.$program->gambar_utama);
+            $program->fill([
+                'nama' => $data['nama'],
+                'judul' => $data['judul'],
+                'deskripsi' => $data['deskripsi'],
+                'status' => $data['status'],
+            ]);
+
+            if ($request->hasFile('gambar_utama')) {
+                $program->gambar_utama = AssetManager::replace(
+                    $request->file('gambar_utama'),
+                    $program->gambar_utama
+                );
+            } elseif (! $program->exists) {
+                $program->gambar_utama = 'home.jpg';
             }
-            $file = $request->file('gambar_utama');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('assets'), $filename); // Simpan di folder public/assets
-            $program->gambar_utama = $filename;
-        }
 
-        $program->save();
+            $program->save();
 
-        // Mengelola Program Contents
-        // Menghapus ID konten yang dihapus oleh user di frontend
-        if ($request->deleted_contents) {
-            $deletedIds = explode(',', $request->deleted_contents);
-            ProgramContent::whereIn('id', $deletedIds)->delete();
-        }
+            $this->deleteRemovedContents($program, $data['deleted_contents'] ?? null);
+            $this->syncContents($program, $data['contents'] ?? []);
+        });
 
-        // Menyimpan / Update Konten Section
-        if ($request->has('contents')) {
-            foreach ($request->contents as $contentData) {
-                $content = isset($contentData['id']) ? ProgramContent::find($contentData['id']) : new ProgramContent();
-                
-                $content->program_id = $program->id;
-                $content->judul = $contentData['judul'];
-                $content->deskripsi = $contentData['deskripsi'];
-
-                if (isset($contentData['gambar']) && $contentData['gambar']->isValid()) {
-                    $cFile = $contentData['gambar'];
-                    $cFilename = time() . '_content_' . $cFile->getClientOriginalName();
-                    $cFile->move(public_path('assets'), $cFilename);
-                    $content->gambar = $cFilename;
-                }
-
-                $content->save();
-            }
-        }
-
-        return redirect()->back()->with('success', 'Data program berhasil disimpan!');
+        return back()->with('success', 'Data program berhasil disimpan!');
     }
 
     public function destroy($id)
-{
-    $program = Program::findOrFail($id);
-    
-    // Opsional: Hapus gambar utama & gambar di dalam contents jika ada sebelum menghapus data dari database
-    
-    $program->delete(); // Ini otomatis akan menghapus data dari DB (pastikan relasi / cascade diset jika perlu)
+    {
+        $program = Program::with('contents')->findOrFail($id);
 
-    return redirect()->route('admin.program')->with('success', 'Program berhasil dihapus.');
-}
+        DB::transaction(function () use ($program) {
+            foreach ($program->contents as $content) {
+                AssetManager::delete($content->gambar);
+            }
+            AssetManager::delete($program->gambar_utama);
+            $program->delete();
+        });
+
+        return redirect()->route('admin.program')->with('success', 'Program berhasil dihapus.');
+    }
+
+    private function deleteRemovedContents(Program $program, ?string $deletedCsv): void
+    {
+        if (! $deletedCsv) {
+            return;
+        }
+
+        $ids = array_filter(array_map('intval', explode(',', $deletedCsv)));
+        if (empty($ids)) {
+            return;
+        }
+
+        $contents = ProgramContent::where('program_id', $program->id)
+            ->whereIn('id', $ids)
+            ->get();
+
+        foreach ($contents as $content) {
+            AssetManager::delete($content->gambar);
+            $content->delete();
+        }
+    }
+
+    private function syncContents(Program $program, array $items): void
+    {
+        if (empty($items)) {
+            return;
+        }
+
+        $existingIds = collect($items)->pluck('id')->filter()->all();
+        $existingMap = empty($existingIds)
+            ? collect()
+            : ProgramContent::where('program_id', $program->id)
+                ->whereIn('id', $existingIds)
+                ->get()
+                ->keyBy('id');
+
+        foreach ($items as $item) {
+            $content = ! empty($item['id'])
+                ? ($existingMap->get((int) $item['id']) ?? abort(403, 'Akses konten program tidak valid.'))
+                : new ProgramContent(['program_id' => $program->id]);
+
+            $content->judul = $item['judul'];
+            $content->deskripsi = $item['deskripsi'];
+
+            if (isset($item['gambar']) && $item['gambar']->isValid()) {
+                $content->gambar = AssetManager::replace($item['gambar'], $content->gambar, 'content');
+            }
+
+            $content->save();
+        }
+    }
 }

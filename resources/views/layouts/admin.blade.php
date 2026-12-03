@@ -147,7 +147,7 @@
                 </a>
 
                 {{-- Program KRM --}}
-                <a href="{{ route('tambah-program') }}" class="flex items-center gap-unit-md rounded-xl px-unit-md py-unit-sm transition-all {{ request()->routeIs('tambah-program') ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface' }}">
+                <a href="{{ route('tambah-program') }}" class="flex items-center gap-unit-md rounded-xl px-unit-md py-unit-sm transition-all {{ request()->routeIs('tambah-program', 'admin.program*') ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface' }}">
                     <span class="material-symbols-outlined">park</span>
                     <span class="text-sm">Program KRM</span>
                 </a>
@@ -159,7 +159,7 @@
                 </a>
 
                 {{-- Pelaporan CSR --}}
-                <a href="{{ route('admin.csr') }}" class="flex items-center gap-unit-md rounded-xl px-unit-md py-unit-sm transition-all {{ request()->routeIs('admin-csr') ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface' }}">
+                <a href="{{ route('admin.csr') }}" class="flex items-center gap-unit-md rounded-xl px-unit-md py-unit-sm transition-all {{ request()->routeIs('admin.csr*') ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface' }}">
                     <span class="material-symbols-outlined">handshake</span>
                     <span class="text-sm">Pelaporan CSR</span>
                 </a>
@@ -217,11 +217,11 @@
                 <div class="min-w-0 flex-1">
 
                     <p class="truncate text-sm font-bold text-on-surface">
-                        {{ auth()->user()->name ?? 'Andi Pratama' }}
+                        {{ auth()->user()->name ?? 'Admin KRM' }}
                     </p>
 
                     <p class="text-xs text-on-surface-variant">
-                        Admin
+                        {{ auth()->user()?->role === 'super-admin' ? 'Super Admin' : 'Operator Field' }}
                     </p>
 
                 </div>
@@ -314,8 +314,7 @@
             </button>
         </div>
 
-        {{-- Pastikan Anda membuat route ini nanti di web.php --}}
-        <form action="{{ url('/admin/profile/' . auth()->id()) }}" method="POST" class="flex flex-col gap-4">
+        <form action="{{ route('admin.profile.update') }}" method="POST" class="flex flex-col gap-4">
             @csrf
             @method('PUT')
 

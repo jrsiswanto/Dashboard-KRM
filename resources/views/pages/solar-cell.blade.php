@@ -6,7 +6,7 @@
 @section('content')
 
     <x-hero
-        image="assets/Solar Cell Hero.jpg"
+        image="assets/solar-cell-hero.jpg"
         title="Solar Cell: Listrik dari Cahaya Matahari"
         description="Rangkaian panel surya yang mengubah cahaya matahari menjadi listrik untuk penerangan, pompa air, dan kebutuhan operasional kawasan — mengurangi ketergantungan pada jaringan PLN sekaligus memangkas emisi karbon kawasan."
         primaryLabel="Lihat Program Kami"
@@ -31,7 +31,7 @@
                     <p class="krm-muted">Di KRM Surabaya, sistem solar cell dipasang di area terbuka kawasan untuk menyuplai listrik penerangan jalur kunjungan, pompa air kolam mangrove, dan perangkat monitoring — mengurangi beban listrik dari jaringan PLN.</p>
                 </div>
                 <div class="krm-split__image">
-                    <img src="{{ asset('assets/Solar Cell.jpg') }}" alt="Panel surya terpasang di kawasan KRM Surabaya" loading="lazy" style="height:320px;">
+                    <img src="{{ asset('assets/solar-cell-hero.jpg') }}" alt="Panel surya terpasang di kawasan KRM Surabaya" loading="lazy" style="height:320px;">
                 </div>
             </div>
         </div>
@@ -53,9 +53,9 @@
                 <span class="krm-section-eyebrow">TENTANG KRM SURABAYA</span>
                 <h2 class="krm-section-title">Ekosistem Hidup di Jantung <span style="color:var(--krm-emerald);">Pesisir Utara</span></h2>
                 <x-output-cards :items="[
-                    ['image' => 'assets/Solar Cell 1.jpg', 'title' => 'Jalur Kunjungan', 'desc' => 'Menyalakan lampu jalur edukasi dan area kawasan pada malam hari.'],
-                    ['image' => 'assets/Solar Cell 2.jpg', 'title' => 'Pompa Kolam Mangrove', 'desc' => 'Menjaga sirkulasi air pada kolam pembibitan dan area konservasi.'],
-                    ['image' => 'assets/Solar Cell 3.jpg', 'title' => 'Baterai Penyimpanan', 'desc' => 'Kelebihan produksi listrik disimpan untuk dipakai saat mendung atau malam hari.'],
+                    ['image' => 'assets/solar-cell-1.jpg', 'title' => 'Jalur Kunjungan', 'desc' => 'Menyalakan lampu jalur edukasi dan area kawasan pada malam hari.'],
+                    ['image' => 'assets/solar-cell-2.jpg', 'title' => 'Pompa Kolam Mangrove', 'desc' => 'Menjaga sirkulasi air pada kolam pembibitan dan area konservasi.'],
+                    ['image' => 'assets/solar-cell-3.jpg', 'title' => 'Baterai Penyimpanan', 'desc' => 'Kelebihan produksi listrik disimpan untuk dipakai saat mendung atau malam hari.'],
                 ]" />
             </div>
         </div>

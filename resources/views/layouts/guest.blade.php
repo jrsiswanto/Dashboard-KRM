@@ -92,7 +92,7 @@
 
             <div class="relative z-10 max-w-lg px-16">
                 <div class="w-16 h-16 mb-8 bg-white rounded-xl flex items-center justify-center shadow-xl">
-<img src="{{ asset('assets/logo krm.jpg') }}" alt="Logo Kebun Raya Mangrove Surabaya" class="w-full h-full object-contain">
+<img src="{{ asset('assets/logo-krm.jpg') }}" alt="Logo Kebun Raya Mangrove Surabaya" class="w-full h-full object-contain">
             </div>
                 <h1 class="text-4xl xl:text-5xl font-bold leading-tight text-white mb-5">
                     Kebun Raya Mangrove Surabaya

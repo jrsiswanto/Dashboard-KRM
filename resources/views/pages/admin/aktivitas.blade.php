@@ -52,7 +52,7 @@
                 Daftar Aktivitas
             </h2>
             <span class="text-xs font-medium text-on-surface-variant">
-                Total: {{ count($activities) }} Data
+                Total: {{ $activities->total() }} Data
             </span>
         </div>
 
@@ -118,6 +118,12 @@
                 </tbody>
             </table>
         </div>
+
+        @if($activities->hasPages())
+            <div class="border-t border-outline-variant bg-surface-container-low px-unit-lg py-3.5">
+                {{ $activities->links() }}
+            </div>
+        @endif
 
     </div>
 

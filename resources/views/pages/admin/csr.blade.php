@@ -307,7 +307,7 @@
                     {{-- PERUSAHAAN / INSTANSI --}}
                     <td class="px-6 py-4">
                         <p class="font-medium text-on-surface">
-                            {{ $mitra->{'nama_perusahaan/instansi'} }}
+                            {{ $mitra->nama_instansi }}
                         </p>
                     </td>
 
@@ -345,26 +345,26 @@
                             {{-- BACA / DETAIL --}}
                             <button
                                 type="button"
-                                onclick="openMitraModal(
+                                onclick="openEditModal(
                                     {{ $mitra->id }},
-                                    @js($mitra->{'nama_perusahaan/instansi'}),
+                                    @js($mitra->nama_instansi),
                                     @js($mitra->jenis_kontribusi),
                                     @js($mitra->jumlah),
                                     @js($mitra->tahun),
                                     '{{ $mitra->status }}'
                                 )"
                                 class="rounded-lg p-1.5 text-secondary transition-colors hover:bg-secondary/10"
-                                title="Lihat Detail"
+                                title="Edit"
                             >
                                 <span class="material-symbols-outlined text-[18px]">
-                                    visibility
+                                    edit
                                 </span>
                             </button>
 
                             {{-- HAPUS --}}
                             <button
                                 type="button"
-                                onclick="openDeleteMitraModal({{ $mitra->id }})"
+                                onclick="openDeleteModal({{ $mitra->id }})"
                                 class="rounded-lg p-1.5 text-error transition-colors hover:bg-error-container/20"
                                 title="Hapus"
                             >
@@ -410,31 +410,31 @@
                 </button>
             </div>
 
-            <form action="{{ url('/admin/csr') }}" method="POST" class="flex flex-col gap-4">
+            <form action="{{ route('admin.csr.store') }}" method="POST" class="flex flex-col gap-4">
                 @csrf
 
                 <div>
-                    <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Nama Mitra Perusahaan</label>
-                    <input type="text" name="nama_perusahaan" required placeholder="Contoh: PT Telkom Indonesia"
+                    <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Perusahaan / Instansi</label>
+                    <input type="text" name="nama_instansi" required placeholder="Contoh: PT Telkom Indonesia"
                            class="w-full rounded-xl border border-outline/20 bg-surface-container-low px-4 py-2.5 text-sm text-on-surface focus:border-primary focus:outline-none">
                 </div>
 
                 <div>
-                    <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Program KRM</label>
-                    <input type="text" name="program_krm" required placeholder="Contoh: Penanaman 1.000 Bibit Mangrove"
+                    <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Jenis Kontribusi</label>
+                    <input type="text" name="jenis_kontribusi" required placeholder="Contoh: Bibit Mangrove / Gazebo"
                            class="w-full rounded-xl border border-outline/20 bg-surface-container-low px-4 py-2.5 text-sm text-on-surface focus:border-primary focus:outline-none">
                 </div>
 
                 <div>
-                    <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Bentuk Dukungan</label>
-                    <input type="text" name="dukungan" required placeholder="Contoh: Dana CSR & Relawan Perusahaan"
+                    <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Jumlah</label>
+                    <input type="text" name="jumlah" required placeholder="Contoh: 1.000 Pohon / 2 Unit"
                            class="w-full rounded-xl border border-outline/20 bg-surface-container-low px-4 py-2.5 text-sm text-on-surface focus:border-primary focus:outline-none">
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Periode Kemitraan</label>
-                        <input type="text" name="periode" required placeholder="Contoh: 2024 - 2025"
+                        <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Tahun</label>
+                        <input type="text" name="tahun" required placeholder="Contoh: 2025"
                                class="w-full rounded-xl border border-outline/20 bg-surface-container-low px-4 py-2.5 text-sm text-on-surface focus:border-primary focus:outline-none">
                     </div>
 
@@ -479,27 +479,27 @@
                 @method('PUT')
 
                 <div>
-                    <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Nama Mitra Perusahaan</label>
-                    <input type="text" id="edit_nama_perusahaan" name="nama_perusahaan" required
+                    <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Perusahaan / Instansi</label>
+                    <input type="text" id="edit_nama_instansi" name="nama_instansi" required
                            class="w-full rounded-xl border border-outline/20 bg-surface-container-low px-4 py-2.5 text-sm text-on-surface focus:border-primary focus:outline-none">
                 </div>
 
                 <div>
-                    <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Program KRM</label>
-                    <input type="text" id="edit_program_krm" name="program_krm" required
+                    <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Jenis Kontribusi</label>
+                    <input type="text" id="edit_jenis_kontribusi" name="jenis_kontribusi" required
                            class="w-full rounded-xl border border-outline/20 bg-surface-container-low px-4 py-2.5 text-sm text-on-surface focus:border-primary focus:outline-none">
                 </div>
 
                 <div>
-                    <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Bentuk Dukungan</label>
-                    <input type="text" id="edit_dukungan" name="dukungan" required
+                    <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Jumlah</label>
+                    <input type="text" id="edit_jumlah" name="jumlah" required
                            class="w-full rounded-xl border border-outline/20 bg-surface-container-low px-4 py-2.5 text-sm text-on-surface focus:border-primary focus:outline-none">
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Periode Kemitraan</label>
-                        <input type="text" id="edit_periode" name="periode" required
+                        <label class="mb-1 block text-xs font-medium uppercase tracking-wider text-on-surface-variant">Tahun</label>
+                        <input type="text" id="edit_tahun" name="tahun" required
                                class="w-full rounded-xl border border-outline/20 bg-surface-container-low px-4 py-2.5 text-sm text-on-surface focus:border-primary focus:outline-none">
                     </div>
 
@@ -765,11 +765,11 @@
     }
 
     // --- MODAL EDIT ---
-    function openEditModal(id, namaPerusahaan, programKrm, dukungan, periode, status) {
-        document.getElementById('edit_nama_perusahaan').value = namaPerusahaan;
-        document.getElementById('edit_program_krm').value = programKrm;
-        document.getElementById('edit_dukungan').value = dukungan;
-        document.getElementById('edit_periode').value = periode;
+    function openEditModal(id, namaInstansi, jenisKontribusi, jumlah, tahun, status) {
+        document.getElementById('edit_nama_instansi').value = namaInstansi;
+        document.getElementById('edit_jenis_kontribusi').value = jenisKontribusi;
+        document.getElementById('edit_jumlah').value = jumlah;
+        document.getElementById('edit_tahun').value = tahun;
         document.getElementById('edit_status').value = status.toUpperCase();
 
         document.getElementById('editForm').action = `${baseUrl}/${id}`;

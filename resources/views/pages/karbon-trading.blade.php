@@ -6,7 +6,7 @@
 @section('content')
 
     <x-hero
-        image="assets/Karbon Trading Hero.jpg"
+        image="assets/karbon-trading-hero.jpg"
         title="Karbon Trading Dashboard"
         description="Pantau dan kelola aset karbon biru dari ekosistem mangrove kami. Transparansi dan integritas ekologis untuk masa depan yang berkelanjutan."
         primaryLabel="Unduh Laporan"
@@ -50,7 +50,7 @@
     />
 
     <x-about-strip
-        image="assets/Home2.jpg"
+        image="assets/home2.jpg"
         :related="[
             ['icon' => 'fa-handshake', 'title' => 'CSR Partnership', 'desc' => 'Kolaborasi program keberlanjutan dan ESG perusahaan.', 'url' => route('csr')],
             ['icon' => 'fa-leaf', 'title' => 'Biodiversitas Mangrove', 'desc' => 'Koleksi spesies mangrove yang dilindungi di kawasan.', 'url' => route('biodiversitas')],

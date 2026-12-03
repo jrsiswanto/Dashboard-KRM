@@ -6,7 +6,7 @@
 @section('content')
 
     <x-hero
-        image="assets/Csr Hero.jpg"
+        image="assets/csr-hero.jpg"
         eyebrow="KOLABORASI & KEMITRAAN"
         title="Bermitra Bersama Melestarikan Pesisir Surabaya"
         highlight="Bermitra Bersama"

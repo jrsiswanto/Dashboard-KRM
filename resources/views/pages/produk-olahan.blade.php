@@ -6,7 +6,7 @@
 @section('content')
 
     <x-hero
-        image="assets/Produk Olahan Hero.jpg"
+        image="assets/produk-olahan-hero.jpg"
         title="Kebaikan Alam dalam Setiap Olahan"
         description="Mendukung perekonomian lokal melalui pemanfaatan berkelanjutan hasil hutan mangrove. Temukan berbagai produk unik dan bermanfaat dari komunitas pesisir kami."
         primaryLabel="Unduh Laporan"
@@ -18,7 +18,7 @@
 
             <div class="krm-card-plain krm-split" data-animate="fade-up" style="align-items: stretch;">
                 <div class="krm-split__image" style="min-height:260px;">
-                    <img src="{{ asset('assets/Produk Olahan 1.jpg') }}" alt="Ragam jamu bubuk dan sirup mangrove" loading="lazy" style="height:100%;">
+                    <img src="{{ asset('assets/produk-olahan-1.jpg') }}" alt="Ragam jamu bubuk dan sirup mangrove" loading="lazy" style="height:100%;">
                 </div>
                 <div class="d-flex flex-column justify-content-center">
                     <span class="krm-section-eyebrow">PALING DIMINATI</span>
@@ -43,7 +43,7 @@
                     </div>
                 </div>
                 <div class="krm-split__image order-1 order-md-2" style="min-height:260px;">
-                    <img src="{{ asset('assets/Produk Olahan 2.jpg') }}" alt="Kemasan camilan olahan mangrove" loading="lazy" style="height:100%;">
+                    <img src="{{ asset('assets/produk-olahan-2.jpg') }}" alt="Kemasan camilan olahan mangrove" loading="lazy" style="height:100%;">
                 </div>
             </div>
 
@@ -76,7 +76,7 @@
                     </div>
                 </div>
                 <div class="krm-split__image position-relative">
-                    <img src="{{ asset('assets/Produk_Olahan_Mangrove.png') }}" alt="Warga pesisir mengolah kerajinan mangrove" loading="lazy" style="height:320px;">
+                    <img src="{{ asset('assets/produk-olahan-hero.jpg') }}" alt="Warga pesisir mengolah kerajinan mangrove" loading="lazy" style="height:320px;">
                 </div>
             </div>
         </div>

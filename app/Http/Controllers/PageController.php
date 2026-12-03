@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Program;
 
 class PageController extends Controller
 {
@@ -18,7 +18,7 @@ class PageController extends Controller
 
     public function biodiversitas()
     {
-        return view('pages.biodiversitas');
+        return $this->renderProgram('pages.biodiversitas', 'biodiversitas');
     }
 
     public function produkOlahan()
@@ -38,7 +38,7 @@ class PageController extends Controller
 
     public function pirolisis()
     {
-        return view('pages.pirolisis');
+        return $this->renderProgram('pages.pirolisis', 'Pirolisis');
     }
 
     public function solarCell()
@@ -56,8 +56,12 @@ class PageController extends Controller
         return view('pages.terangin');
     }
 
-    public function hubungiKami()
+    private function renderProgram(string $view, string $programName)
     {
-        return view('pages.hubungi-kami');
+        $program = Program::with('contents')
+            ->whereRaw('LOWER(nama) = ?', [strtolower($programName)])
+            ->first();
+
+        return view($view, compact('program'));
     }
 }
