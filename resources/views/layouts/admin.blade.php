@@ -158,6 +158,12 @@
                     <span class="text-sm">Activity</span>
                 </a>
 
+                {{-- Kegiatan Edukasi --}}
+                <a href="{{ route('admin.edukasi') }}" class="flex items-center gap-unit-md rounded-xl px-unit-md py-unit-sm transition-all {{ request()->routeIs('admin.edukasi*') ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface' }}">
+                    <span class="material-symbols-outlined">school</span>
+                    <span class="text-sm">Kegiatan Edukasi</span>
+                </a>
+
                 {{-- Pelaporan CSR --}}
                 <a href="{{ route('admin.csr') }}" class="flex items-center gap-unit-md rounded-xl px-unit-md py-unit-sm transition-all {{ request()->routeIs('admin.csr*') ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface' }}">
                     <span class="material-symbols-outlined">handshake</span>

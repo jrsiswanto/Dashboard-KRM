@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\EducationEvent;
 use App\Models\Program;
 
 class PageController extends Controller
@@ -53,7 +54,11 @@ class PageController extends Controller
 
     public function terangin()
     {
-        return view('pages.terangin');
+        $events = EducationEvent::where('is_active', true)
+            ->orderBy('tanggal')
+            ->get();
+
+        return view('pages.terangin', compact('events'));
     }
 
     private function renderProgram(string $view, string $programName)

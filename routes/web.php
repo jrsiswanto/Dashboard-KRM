@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\EducationAdminController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\EducationController;
 use App\Http\Controllers\MitraController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProfileController;
@@ -26,6 +28,8 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/silvo-fishery', 'silvoFishery')->name('silvo-fishery');
     Route::get('/terangin', 'terangin')->name('terangin');
 });
+
+Route::post('/edukasi/daftar', [EducationController::class, 'register'])->name('edukasi.register');
 
 Route::get('/hubungi-kami', [ContactController::class, 'index'])->name('hubungi-kami');
 
@@ -94,6 +98,20 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('/api/{id}', 'getProgramData');
         Route::post('/save', 'save')->name('admin.program.save');
         Route::delete('/{id}', 'destroy')->name('admin.program.destroy');
+    });
+
+    // Manajemen Kegiatan Edukasi
+    Route::middleware(['auth', 'active'])->prefix('admin/edukasi')->group(function () {
+        Route::controller(EducationAdminController::class)->group(function () {
+            Route::get('/', 'index')->name('admin.edukasi');
+            Route::get('/create', 'create')->name('admin.edukasi.create');
+            Route::post('/', 'store')->name('admin.edukasi.store');
+            Route::get('/{event}/edit', 'edit')->name('admin.edukasi.edit');
+            Route::put('/{event}', 'update')->name('admin.edukasi.update');
+            Route::delete('/{event}', 'destroy')->name('admin.edukasi.destroy');
+            Route::get('/{event}/pendaftar', 'pendaftarIndex')->name('admin.edukasi.pendaftar');
+            Route::put('/{registration}/status', 'pendaftarStatus')->name('admin.edukasi.pendaftar.status');
+        });
     });
 });
 

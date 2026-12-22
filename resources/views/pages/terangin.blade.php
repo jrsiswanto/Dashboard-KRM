@@ -5,6 +5,22 @@
 
 @section('content')
 
+    @if (session('success'))
+        <div class="container pt-3">
+            <div class="alert alert-success mb-0" role="alert">
+                <i class="fa-solid fa-circle-check me-2"></i>{{ session('success') }}
+            </div>
+        </div>
+    @endif
+
+    @if ($errors->any())
+        <div class="container pt-3">
+            <div class="alert alert-danger mb-0" role="alert">
+                <i class="fa-solid fa-circle-exclamation me-2"></i>{{ $errors->first() }}
+            </div>
+        </div>
+    @endif
+
     <x-hero
         image="assets/terangin-hero.jpg"
         title="Terangin: Penerangan Energi Angin Pesisir"
@@ -65,27 +81,28 @@
             <div class="krm-card-plain" data-animate="fade-up">
                 <h2 class="h5 fw-bold mb-3" style="color:var(--krm-forest);"><i class="fa-regular fa-calendar me-2"></i>Jadwal Kegiatan</h2>
 
-                <div class="krm-timeline-item">
-                    <div>
-                        <strong style="display:block;color:var(--krm-forest);">Eksplorasi Jalur Kayu</strong>
-                        <span class="krm-muted small">24 Okt 2026 &bull; 08:00 – 11:00 WIB &bull; Zona Utara</span>
+                @forelse($events as $event)
+                    <div class="krm-timeline-item">
+                        <div>
+                            <strong style="display:block;color:var(--krm-forest);">{{ $event->judul }}</strong>
+                            <span class="krm-muted small">
+                                {{ \Carbon\Carbon::parse($event->tanggal)->format('d M Y') }} &bull;
+                                {{ $event->waktu }} &bull; {{ $event->lokasi }}
+                            </span>
+                            <span class="badge-soft">{{ $event->tipe }}</span> &nbsp;
+                            <span class="badge-soft" style="background:var(--krm-emerald);color:#fff;">Sisa: {{ $event->kuota }}</span>
+                        </div>
+                        <button type="button" class="btn krm-btn krm-btn--primary" style="font-size:0.85rem;" data-bs-toggle="modal" data-bs-target="#daftarEdukasiModal" onclick="document.getElementById('edukasi_event_id').value='{{ $event->id }}'; document.getElementById('edukasi_event_title').innerText='{{ $event->judul }}';">
+                            Daftar Kegiatan
+                        </button>
                     </div>
-                    <span class="badge-soft">Tur Sekolah</span>
-                </div>
-                <div class="krm-timeline-item">
-                    <div>
-                        <strong style="display:block;color:var(--krm-forest);">Pembibitan Mangrove</strong>
-                        <span class="krm-muted small">26 Okt 2026 &bull; 13:00 – 15:00 WIB &bull; Pusat Konservasi</span>
+                @empty
+                    <div class="krm-timeline-item krm-mb-0">
+                        <div>
+                            <span class="krm-muted small">Belum ada jadwal kegiatan edukasi.</span>
+                        </div>
                     </div>
-                    <span class="badge-soft">Workshop</span>
-                </div>
-                <div class="krm-timeline-item krm-mb-0">
-                    <div>
-                        <strong style="display:block;color:var(--krm-forest);">Peran Mangrove Cegah Abrasi</strong>
-                        <span class="krm-muted small">1 Nov 2026 &bull; 19:00 – 20:30 WIB &bull; Online via Zoom</span>
-                    </div>
-                    <span class="badge-soft">Webinar</span>
-                </div>
+                @endforelse
 
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-4 p-3" style="background:var(--krm-off-white);border-radius:var(--krm-radius-sm);">
                     <div>
@@ -98,6 +115,57 @@
         </div>
     </section>
 
+    {{-- Modal Pendaftaran Edukasi --}}
+    <div class="modal fade" id="daftarEdukasiModal" tabindex="-1" aria-labelledby="daftarEdukasiModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" style="background:var(--krm-forest);color:#fff;">
+                    <h5 class="modal-title" id="daftarEdukasiModalLabel"><i class="fa-solid fa-user-plus me-2"></i>Daftar Kegiatan</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <form action="{{ route('edukasi.register') }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="event_id" id="edukasi_event_id">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Kegiatan</label>
+                            <input type="text" class="form-control" id="edukasi_event_title" readonly style="background:#f8f9fa;">
+                        </div>
+                        <div class="mb-3">
+                            <label for="nama_penanggung_jawab" class="form-label">Nama Penanggung Jawab <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nama_penanggung_jawab" name="nama_penanggung_jawab" required maxlength="100">
+                        </div>
+                        <div class="mb-3">
+                            <label for="instansi" class="form-label">Instansi / Sekolah <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="instansi" name="instansi" required maxlength="150">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" name="email" required maxlength="100">
+                        </div>
+                        <div class="mb-3">
+                            <label for="no_whatsapp" class="form-label">No. WhatsApp <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="no_whatsapp" name="no_whatsapp" required maxlength="20" placeholder="08xx-xxxx-xxxx">
+                        </div>
+                        <div class="mb-3">
+                            <label for="jumlah_peserta" class="form-label">Jumlah Peserta <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="jumlah_peserta" name="jumlah_peserta" required min="1" max="200">
+                        </div>
+                        <div class="mb-3">
+                            <label for="catatan" class="form-label">Catatan</label>
+                            <textarea class="form-control" id="catatan" name="catatan" rows="3" maxlength="500"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn krm-btn krm-btn--primary" style="background-color:var(--krm-forest);">Kirim Pendaftaran</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {{-- Mitra Pendidikan --}}
     <section class="text-center">
         <div class="container">
             <div class="krm-card-plain mx-auto" style="max-width:760px;background:var(--krm-off-white);">
