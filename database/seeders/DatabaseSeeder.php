@@ -18,11 +18,10 @@ class DatabaseSeeder extends Seeder
             ProgramContentSeeder::class, 
             ActivitySeeder::class, 
             MitraSeeder::class,
-            UserSeeder::class, 
             ContactSeeder::class,
             PengajuanCsrSeeder::class, 
             ]);
-        // 1. Membuat satu akun Admin spesifik untuk uji coba Login
+        // 1. Membuat satu akun Admin spesifik untuk Login
         User::factory()->create([
             'name' => 'Admin KRM',
             'email' => 'admin@krm.com',

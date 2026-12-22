@@ -66,12 +66,6 @@
             <span>Masuk</span>
             <span class="material-symbols-outlined text-lg">login</span>
         </button>
-
-        <!-- Link ke Halaman Register -->
-        <div class="text-center mt-4">
-            <span class="text-sm text-on-surface-variant">Belum Punya Akun?</span>
-            <a href="{{ route('register') }}" class="text-sm font-semibold text-primary hover:text-primary-container transition ml-1">Daftar di sini</a>
-        </div>
         
     </form>
 </x-guest-layout>
