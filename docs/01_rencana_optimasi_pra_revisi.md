@@ -111,13 +111,13 @@ Target utama *refactoring* ini adalah mengubah **kode gemuk, duplikatif, dan mel
 
 ## Bagian 4: Checklist Verifikasi Akhir
 
-* [ ] Seluruh URL admin (`/admin/*`, `/tambah-program`) menolak akses tamu dan mengarahkan ke `/login`.
-* [ ] Akun `nonaktif` ditolak saat login dan otomatis logout bila dinonaktifkan saat sesi berjalan.
-* [ ] Kolom "Terakhir Aktif" menampilkan waktu aktual `last_seen` dan modal **Edit Profil** berhasil menyimpan tanpa 404.
-* [ ] Form publik (*Hubungi Kami* & *Pengajuan CSR*) memblokir pengiriman berlebih dengan status `429 Too Many Requests`.
-* [ ] CRUD **Mitra CSR**, **Program KRM**, **Aktivitas**, dan **Pesan** berjalan lancar tanpa error SQL, tanpa celah IDOR, dan tanpa meninggalkan *orphan files*.
-* [ ] Grafik Dashboard admin hanya mengeksekusi 1 query agregasi; tabel Aktivitas & Pesan sudah terpaginasi.
-* [ ] Tidak ada query database di dalam file Blade dan tidak ada blok HTML duplikat pada daftar spesies biodiversitas.
-* [ ] Seluruh aset gambar di `public/assets/` bernama *lowercase* tanpa spasi dan tampil normal di semua halaman.
-* [ ] Paket tidak terpakai sudah dibersihkan, `pnpm-lock.yaml` aktif, serta `pnpm run build` berjalan sukses tanpa error.
-* [ ] `php artisan migrate:fresh --seed` dan `php artisan test` lulus 100% tanpa error.
+* [x] Seluruh URL admin (`/admin/*`, `/tambah-program`) menolak akses tamu dan mengarahkan ke `/login`.
+* [x] Akun `nonaktif` ditolak saat login dan otomatis logout bila dinonaktifkan saat sesi berjalan.
+* [x] Kolom "Terakhir Aktif" menampilkan waktu aktual `last_seen` dan modal **Edit Profil** berhasil menyimpan tanpa 404.
+* [x] Form publik (*Hubungi Kami* & *Pengajuan CSR*) memblokir pengiriman berlebih dengan status `429 Too Many Requests`.
+* [x] CRUD **Mitra CSR**, **Program KRM**, **Aktivitas**, dan **Pesan** berjalan lancar tanpa error SQL, tanpa celah IDOR, dan tanpa meninggalkan *orphan files*.
+* [x] Grafik Dashboard admin hanya mengeksekusi 1 query agregasi; tabel Aktivitas & Pesan sudah terpaginasi.
+* [x] Tidak ada query database di dalam file Blade dan tidak ada blok HTML duplikat pada daftar spesies biodiversitas.
+* [x] Seluruh aset gambar di `public/assets/` bernama *lowercase* tanpa spasi dan tampil normal di semua halaman.
+* [x] Paket tidak terpakai sudah dibersihkan, `pnpm-lock.yaml` aktif, serta `pnpm run build` berjalan sukses tanpa error.
+* [x] `php artisan migrate:fresh --seed` dan `php artisan test` lulus 100% tanpa error.

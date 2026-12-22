@@ -34,6 +34,10 @@ Route::middleware('throttle:5,1')->group(function () {
     Route::post('/csr/pengajuan', [MitraController::class, 'submitPengajuan'])->name('csr.pengajuan.store');
 });
 
+Route::get('/dashboard', function () {
+    return redirect('/admin-dashboard');
+})->middleware(['auth'])->name('dashboard');
+
 /*
 |--------------------------------------------------------------------------
 | Rute Panel Admin & Profil (Terproteksi Auth + Status Aktif)
