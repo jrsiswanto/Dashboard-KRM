@@ -14,6 +14,8 @@ class ProgramContent extends Model
     protected $fillable = [
         'program_id',
         'judul',
+        'kategori',
+        'nama_ilmiah',
         'deskripsi',
         'gambar',
     ];

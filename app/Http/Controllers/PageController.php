@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\EducationEvent;
 use App\Models\Program;
+use App\Models\ProgramContent;
+use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
@@ -17,9 +19,56 @@ class PageController extends Controller
         return view('pages.program');
     }
 
-    public function biodiversitas()
+    public function biodiversitas(Request $request)
     {
-        return $this->renderProgram('pages.biodiversitas', 'biodiversitas');
+        $program = Program::whereRaw('LOWER(nama) = ?', ['biodiversitas'])->first();
+
+        $query = ProgramContent::query();
+        if ($program) {
+            $query->where('program_id', $program->id);
+        } else {
+            $query->whereRaw('1 = 0');
+        }
+
+        if ($request->filled('kategori') && in_array($request->kategori, ['flora', 'fauna'], true)) {
+            $query->where('kategori', $request->kategori);
+        }
+
+        if ($request->filled('q')) {
+            $search = $request->q;
+            $query->where(function ($q) use ($search) {
+                $q->where('judul', 'like', "%{$search}%")
+                    ->orWhere('nama_ilmiah', 'like', "%{$search}%")
+                    ->orWhere('deskripsi', 'like', "%{$search}%");
+            });
+        }
+
+        $contents = $query->orderBy('id')->paginate(12)->withQueryString();
+
+        $floraCount = $program
+            ? $program->contents()->where('kategori', 'flora')->count()
+            : 0;
+        $faunaCount = $program
+            ? $program->contents()->where('kategori', 'fauna')->count()
+            : 0;
+        $totalCount = $program ? $program->contents()->count() : 0;
+
+        $kategoriAktif = in_array($request->kategori, ['flora', 'fauna'], true) ? $request->kategori : '';
+        $pills = [
+            '' => 'Semua ('.$totalCount.')',
+            'flora' => 'Flora Mangrove ('.$floraCount.')',
+            'fauna' => 'Fauna Pesisir ('.$faunaCount.')',
+        ];
+
+        return view('pages.biodiversitas', compact(
+            'program',
+            'contents',
+            'floraCount',
+            'faunaCount',
+            'totalCount',
+            'kategoriAktif',
+            'pills'
+        ));
     }
 
     public function produkOlahan()

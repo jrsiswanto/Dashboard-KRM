@@ -29,7 +29,7 @@ class ProgramAdminController extends Controller
         DB::transaction(function () use ($request, $data) {
             $program = ! empty($data['program_id'])
                 ? Program::findOrFail($data['program_id'])
-                : new Program();
+                : new Program;
 
             $program->fill([
                 'nama' => $data['nama'],
@@ -112,6 +112,8 @@ class ProgramAdminController extends Controller
                 : new ProgramContent(['program_id' => $program->id]);
 
             $content->judul = $item['judul'];
+            $content->kategori = $item['kategori'] ?? 'umum';
+            $content->nama_ilmiah = $item['nama_ilmiah'] ?? null;
             $content->deskripsi = $item['deskripsi'];
 
             if (isset($item['gambar']) && $item['gambar']->isValid()) {

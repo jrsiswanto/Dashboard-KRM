@@ -24,6 +24,8 @@ class SaveProgramRequest extends FormRequest
             'contents' => ['nullable', 'array'],
             'contents.*.id' => ['nullable', 'integer'],
             'contents.*.judul' => ['required_with:contents', 'string', 'max:200'],
+            'contents.*.kategori' => ['nullable', 'string', 'in:flora,fauna,umum'],
+            'contents.*.nama_ilmiah' => ['nullable', 'string', 'max:150'],
             'contents.*.deskripsi' => ['required_with:contents', 'string'],
             'contents.*.gambar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
         ];

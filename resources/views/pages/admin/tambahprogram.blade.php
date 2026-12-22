@@ -356,6 +356,18 @@
                         <label class="block text-xs font-medium text-on-surface mb-1">Judul Section</label>
                         <input type="text" name="contents[${createContentIndex}][judul]" required class="w-full rounded-lg border border-outline/20 bg-surface-container-low px-3 py-2 text-sm focus:outline-none">
                     </div>
+                    <div>
+                        <label class="block text-xs font-medium text-on-surface mb-1">Kategori Spesies</label>
+                        <select name="contents[${createContentIndex}][kategori]" class="w-full rounded-lg border border-outline/20 bg-surface-container-low px-3 py-2 text-sm focus:outline-none">
+                            <option value="umum">Umum</option>
+                            <option value="flora">Flora</option>
+                            <option value="fauna">Fauna</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-on-surface mb-1">Nama Ilmiah</label>
+                        <input type="text" name="contents[${createContentIndex}][nama_ilmiah]" placeholder="Contoh: Rhizophora mucronata" class="w-full rounded-lg border border-outline/20 bg-surface-container-low px-3 py-2 text-sm focus:outline-none">
+                    </div>
                     <div class="md:col-span-2">
                         <label class="block text-xs font-medium text-on-surface mb-1">Penjelasan / Deskripsi Section</label>
                         <textarea name="contents[${createContentIndex}][deskripsi]" rows="2" required class="w-full rounded-lg border border-outline/20 bg-surface-container-low px-3 py-2 text-sm focus:outline-none"></textarea>
@@ -430,6 +442,8 @@
         const container = document.getElementById('edit-contents-container');
         const idInput = data ? `<input type="hidden" name="contents[${editContentIndex}][id]" value="${data.id}">` : '';
         const judulVal = data ? data.judul : '';
+        const kategoriVal = data ? (data.kategori || 'umum') : 'umum';
+        const namaIlmiahVal = data && data.nama_ilmiah ? data.nama_ilmiah : '';
         const deskripsiVal = data ? data.deskripsi : '';
         const gambarInfo = (data && data.gambar) ? `<p class="mt-1 text-xs text-primary">Gambar saat ini: ${data.gambar}</p>` : '';
         const dbId = data ? data.id : null;
@@ -444,6 +458,18 @@
                     <div class="md:col-span-2">
                         <label class="block text-xs font-medium text-on-surface mb-1">Judul Section</label>
                         <input type="text" name="contents[${editContentIndex}][judul]" value="${judulVal}" required class="w-full rounded-lg border border-outline/20 bg-surface-container-low px-3 py-2 text-sm focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-on-surface mb-1">Kategori Spesies</label>
+                        <select name="contents[${editContentIndex}][kategori]" class="w-full rounded-lg border border-outline/20 bg-surface-container-low px-3 py-2 text-sm focus:outline-none">
+                            <option value="umum" ${kategoriVal === 'umum' ? 'selected' : ''}>Umum</option>
+                            <option value="flora" ${kategoriVal === 'flora' ? 'selected' : ''}>Flora</option>
+                            <option value="fauna" ${kategoriVal === 'fauna' ? 'selected' : ''}>Fauna</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-on-surface mb-1">Nama Ilmiah</label>
+                        <input type="text" name="contents[${editContentIndex}][nama_ilmiah]" value="${namaIlmiahVal}" placeholder="Contoh: Rhizophora mucronata" class="w-full rounded-lg border border-outline/20 bg-surface-container-low px-3 py-2 text-sm focus:outline-none">
                     </div>
                     <div class="md:col-span-2">
                         <label class="block text-xs font-medium text-on-surface mb-1">Penjelasan / Deskripsi Section</label>
